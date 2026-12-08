@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="An interactive sampler with three playable vocal banks.">
+  <title>chop research</title>
+  <link rel="stylesheet" href="main.css">
+  <script src="samples.js?v=wav" defer></script>
+  <script src="script.js?v=wav" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="eyebrow">vocal sampler</p>
+      <h1>chop research</h1>
+    </header>
+    <section class="vocal-panel" aria-label="choose a vocal bank">
+      <div class="vocal-picker" id="vocal-picker" hidden>
+        <button id="vocal-previous" type="button" aria-label="previous vocal">←</button>
+        <label for="vocal-select" class="vocal-picker__label">choose a vocal</label>
+        <select id="vocal-select" aria-label="choose a vocal"></select>
+        <button id="vocal-next" type="button" aria-label="next vocal">→</button>
+      </div>
+      <p id="status" role="status"></p>
+    </section>
+    <section class="instrument" id="instrument" aria-label="sampler" hidden>
+      <div class="screen">
+        <canvas id="wave" width="1000" height="150" role="img" aria-label="vocal waveform with ten slices"></canvas>
+        <div class="controls">
+          <label class="volume">volume <input id="volume" type="range" min="0" max="1" step=".01" value=".65"></label>
+        </div>
+      </div>
+      <p class="instructions">press a letter or tap a pad to play. layer sounds by playing several pads together.</p>
+      <div id="keyboard"></div>
+    </section>
+  </main>
+</body>
+</html>
